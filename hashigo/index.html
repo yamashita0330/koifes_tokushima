@@ -1209,15 +1209,53 @@ h1, h2, h3, .lead { font-family: var(--serif); }
 .cta-bar .btn { flex: none; width: 100%; max-width: 360px; }
 .line-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; max-width: 300px; height: 46px; background: #06C755; color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: .04em; }
 .line-btn:hover { background: #05b34c; }
-/* 上に固定のタブメニュー */
-:root { --tabs-h: 46px; }
+/* 上に固定のヘッダー：左ロゴ・右メニュー（スマホは三本線） */
+:root { --tabs-h: 58px; }
 html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
-.tabs { position: sticky; top: 0; z-index: 45; height: var(--tabs-h); display: flex; justify-content: center; background: var(--tex) repeat, var(--paper); background-size: 512px 512px; border-bottom: 1px solid var(--ink); }
-.tabs a { flex: 1; max-width: 130px; display: grid; place-items: center; color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: .9rem; letter-spacing: .04em; white-space: nowrap; border-bottom: 3px solid transparent; }
-.tabs a:hover { color: var(--wine); }
-.tabs a.on { color: var(--wine); border-bottom-color: var(--wine); }
-@media (max-width: 359px) { .tabs a { font-size: .8rem; letter-spacing: 0; } }
-@media (min-width: 860px) { .split-head { top: calc(var(--tabs-h) + 1.5rem); } }
+.topbar { position: sticky; top: 0; z-index: 45; height: var(--tabs-h); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 40px); background: var(--tex) repeat, var(--paper); background-size: 512px 512px; border-bottom: 1px solid var(--ink); }
+.tb-logo { display: block; color: var(--ink); font-family: var(--serif); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.tb-logo small { display: block; font-size: .64rem; letter-spacing: .12em; margin-bottom: 2px; }
+.tb-logo span { font-size: 1.3rem; letter-spacing: .06em; }
+.tb-logo b { color: var(--wine); font-weight: inherit; }
+.tabs a { color: var(--ink); font-family: var(--serif); font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.tabs a:hover, .tabs a.on { color: var(--wine); }
+.tb-btn { width: 48px; height: 48px; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-content: center; gap: 7px; }
+.tb-btn i { display: block; width: 28px; height: 2.5px; background: var(--wine); transition: transform .2s, opacity .2s; }
+.tb-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+.tb-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.tb-btn[aria-expanded="true"] i:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+@media (max-width: 859px) {
+  .tabs { position: absolute; top: calc(100% + 1px); left: 0; right: 0; max-height: calc(100vh - var(--tabs-h)); overflow-y: auto; background: var(--tex) repeat, var(--paper); background-size: 512px 512px; border-bottom: 1px solid var(--ink); box-shadow: 0 14px 24px rgba(42, 36, 31, .28); visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s; }
+  .tabs.open { visibility: visible; opacity: 1; }
+  .tabs a { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 clamp(16px, 4vw, 40px); font-size: 1.05rem; border-top: 1px solid rgba(42, 36, 31, .22); }
+  .tabs a:first-child { border-top: 0; }
+  .tabs a::after { content: "→"; color: var(--wine); }
+}
+@media (min-width: 860px) {
+  .tb-btn { display: none; }
+  .tabs { display: flex; align-self: stretch; gap: 2.2rem; }
+  .tabs a { display: grid; place-items: center; font-size: .95rem; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+  .tabs a.on { border-bottom-color: var(--wine); }
+  .split-head { top: calc(var(--tabs-h) + 1.5rem); }
+}
+@media (max-width: 359px) { .hero h1 { font-size: 2.25rem; letter-spacing: .06em; white-space: nowrap; } }
+/* 乾杯：ジョッキと文字を重ねない */
+.cheers-sticky { --mw: clamp(130px, 28vw, 280px); top: var(--tabs-h); height: calc(100svh - var(--tabs-h)); }
+.mug { width: var(--mw); }
+.cheers-word { top: calc(50% - var(--mw) * .78 - 1.1em); line-height: 1.2; }
+.cheers-aside span { display: block; }
+@media (max-width: 859px) {
+  .cheers-top { display: block; }
+  .cheers-headline { font-size: clamp(1.3rem, 6vw, 1.7rem); }
+  .cheers-aside { text-align: left; }
+  .cheers-aside span { display: inline; }
+  .cheers-stage { top: 2.5rem; }
+}
+.kashikiri { white-space: nowrap; color: var(--wine); font-size: 1.25em; letter-spacing: .06em; }
+/* お酒を飲まない人：絵なし */
+.section.nodrink.split-bleed { display: block; min-height: 0; }
+.nodrink.split-bleed .sb-text { max-width: 1080px; margin: 0 auto; padding: 3.6rem 1.25rem; text-align: center; }
+.nodrink .sb-text .lead { margin-inline: auto; text-align: center; }
 </style>
 </head>
 
@@ -1227,7 +1265,9 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 
 
 <!-- OPENING -->
-<nav class="tabs" aria-label="ページ内メニュー">
+<div class="topbar">
+<a class="tb-logo" href="#top"><small>恋 Fes Japan in 徳島</small><span>ハシゴ<b>恋</b>フェス</span></a>
+<nav class="tabs" id="menu" aria-label="ページ内メニュー">
   <a href="#overview">概要</a>
   <a href="#how">流れ</a>
   <a href="#areas">エリア</a>
@@ -1235,10 +1275,11 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
   <a href="#rules">ルール</a>
   <a href="#faq">質問</a>
 </nav>
+<button type="button" class="tb-btn" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</div>
 
 <header class="hero" id="top">
   <div class="hero-inner">
-    <p class="hero-kicker">KOI FES JAPAN IN TOKUSHIMA</p>
     <div class="hero-stage">
       <figure class="hero-art"><img class="gif-hero" src="assets/gif-hero-couple.gif" alt="セピア調の絵。カップルが後ろ姿で、アサヒのビルのある夜の交差点を見上げている。ハートが浮かぶ" width="358" height="478" fetchpriority="high" /></figure>
       <p class="hero-tate" aria-hidden="true">徳島の街が、<br />また動き出す</p>
@@ -1258,18 +1299,17 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
   <div class="cheers-sticky">
     <div class="cheers-top">
       <div>
-        <p class="cheers-label">—— A LITTLE SCROLL, A LITTLE CLOSER.</p>
         <h2 class="cheers-headline">
           <span class="line1">はじめまして、の距離が。</span>
           <span class="line2">乾杯ひとつで、近くなる。</span>
         </h2>
       </div>
-      <p class="cheers-aside">ちょっと緊張。<br />でも、なんだか楽しみ。</p>
+      <p class="cheers-aside"><span>ちょっと緊張。</span><span>でも、なんだか楽しみ。</span></p>
     </div>
 
     <div class="cheers-stage">
-      <img class="mug mug-left" id="mugLeft" src="assets/mug-left-craft.png" alt="" width="420" height="574" />
-      <img class="mug mug-right" id="mugRight" src="assets/mug-right-craft.png" alt="" width="420" height="574" />
+      <img class="mug mug-left" id="mugLeft" src="assets/mug-left-craft2.png" alt="" width="420" height="574" />
+      <img class="mug mug-right" id="mugRight" src="assets/mug-right-craft2.png" alt="" width="420" height="574" />
       <div class="cheers-word" id="cheersWord">cheers!</div>
     </div>
 
@@ -1323,7 +1363,6 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 <!-- NON-DRINKERS -->
 <section class="section nodrink split-bleed" id="nodrink">
   <div class="seam seam-orn" aria-hidden="true"><svg viewBox="0 0 240 44" preserveAspectRatio="xMidYMid meet"><path d="M120,8 L131,22 L120,36 L109,22 Z" fill="none" stroke="rgba(42,36,31,.72)" stroke-width="1.3" stroke-linejoin="round"/><path d="M120,15 L125.5,22 L120,29 L114.5,22 Z" fill="rgba(42,36,31,.72)"/><circle cx="92" cy="22" r="1.8" fill="rgba(42,36,31,.72)"/><circle cx="148" cy="22" r="1.8" fill="rgba(42,36,31,.72)"/><path d="M56,22 C64,21 74,21.5 82,22 M158,22 C166,22.5 176,22 184,22" fill="none" stroke="rgba(42,36,31,.72)" stroke-width="1.1" stroke-linecap="round"/></svg></div>
-  <figure class="fig"><picture><img class="gif-nodrink" src="assets/gif-nodrink-street.gif" alt="セピア調のペン画。大通りを歩く大勢の人々" width="358" height="478" loading="lazy" decoding="async" /></picture></figure>
   <div class="sb-text">
     <p class="eyebrow">Soft drink OK</p>
     <h2>お酒を飲まなくても、<br />大歓迎です。</h2>
@@ -1409,7 +1448,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
       <div class="secret-text">
         <span class="secret-kicker" aria-hidden="true">SECRET</span>
         <p class="secret-big">当日まで、<br />ないしょ。</p>
-        <p>秋田町の約20軒の居酒屋・バーが参加予定。どのお店に行けるかは当日のお楽しみ。</p>
+        <p>秋田町の約20軒の居酒屋・バーを<strong class="kashikiri">貸切</strong>予定。どのお店に行けるかは当日のお楽しみ。</p>
         <p>当日、受付でマップをお渡しします。</p>
         <p class="secret-sub">1軒目は受付で指定します。エリアと各店舗の割り振りは、当日マップでご案内します。</p>
       </div>
@@ -1967,14 +2006,14 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 
     // horizontal offset from center (vw-ish via %)
     const xStart = 42;   // % of sticky width from center
-    const xEnd = 11;
+    const xEnd = mugL.offsetWidth * .54 / innerWidth * 100; // ふちが触れるだけで、重ならない位置
     const x = lerp(xStart, xEnd, t);
 
     // rotation: start outward, end inward tilt for clink
     // left mug: start -18deg (outward left), end +12deg (inward)
     // right mug: start +18deg, end -12deg
-    const rotL = lerp(-18, 12, t);
-    const rotR = lerp(18, -12, t);
+    const rotL = lerp(-18, 8, t);
+    const rotR = lerp(18, -8, t);
 
     // slight vertical settle
     const y = lerp(0, -8, t);
@@ -2269,6 +2308,11 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 (function () {
   const tabs = Array.from(document.querySelectorAll(".tabs a"));
   const secs = Array.from(document.querySelectorAll("header.hero, section[id]"));
+  const menu = document.getElementById("menu"), mbtn = document.querySelector(".tb-btn");
+  function toggle(open) { menu.classList.toggle("open", open); mbtn.setAttribute("aria-expanded", String(open)); }
+  mbtn.addEventListener("click", () => toggle(!menu.classList.contains("open")));
+  document.addEventListener("click", (e) => { if (e.target.closest("#menu a") || !e.target.closest(".topbar")) toggle(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
   let wait = false;
   function mark() {
     wait = false;
