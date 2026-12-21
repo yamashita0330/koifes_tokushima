@@ -73,6 +73,7 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://koifes-japan.com/blog/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://koifes-japan.com/blog/mitame-hanashiyasusa/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://koifes-japan.com/blog/sports-koifes-vol6/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://koifes-japan.com/blog/manzokudo-koukan/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://koifes-japan.com/blog/tokushima-koikatsu-first-time-majority/</loc><lastmod>2026-08-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
