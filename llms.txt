@@ -49,9 +49,9 @@
 
 ## 参加申込
 
-- 恋フェスJAPANの参加申込は公式アプリ「MIRAIZ」で受け付けている
-- ハシゴ恋フェスの申込はMIRAIZではなく、詳細ページで案内する: https://koifes-japan.com/hashigo/
-- 開催予定のイベント・空き状況・申込はアプリから: https://miraiz-one.vercel.app/
+- 参加申込は、公式サイトの各イベントの案内ページから: https://koifes-japan.com/#events-area
+- 公式アプリ「MIRAIZ」は、イベント中に会場でダウンロードして使うもの（相手の評価・翌朝の通知表・両想いの相手との連絡）。事前のダウンロードは不要
+- ハシゴ恋フェスの申込は、詳細ページで案内する: https://koifes-japan.com/hashigo/
 - 先行案内: LINE公式アカウント https://lin.ee/uvFWKbn
 
 ## よくある質問（FAQ）
