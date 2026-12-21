@@ -1199,7 +1199,6 @@ h1, h2, h3, .lead { font-family: var(--serif); }
   .seam svg.torn-m { display:block; }
 }
 .form-msg { white-space: pre-line; }
-/* 下の固定バー：申し込みボタンを中央に置く（ほかのボタンは置かない） */
 .btn.btn-beer, .cta-bar .btn.btn-beer { display: grid; grid-template-columns: 52px 1fr 52px; gap: 0; align-items: center; padding: .2rem .8rem; font-size: 1.1rem; }
 .btn-beer img { width: 52px; height: 52px; object-fit: contain; }
 .btn-beer span { text-align: center; text-indent: .14em; white-space: nowrap; }
@@ -1256,6 +1255,60 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 .section.nodrink.split-bleed { display: block; min-height: 0; }
 .nodrink.split-bleed .sb-text { max-width: 1080px; margin: 0 auto; padding: 3.6rem 1.25rem; text-align: center; }
 .nodrink .sb-text .lead { margin-inline: auto; text-align: center; }
+/* 料金：スマホだけ1枚のお品書き風にまとめる（PCは従来どおり） */
+.m-only { display: none; }
+@media (max-width: 719px) {
+  .m-only { display: inline; }
+  .pc-only { display: none; }
+  .price-sheet { position: relative; margin: 1.8rem -.7rem 1.6rem; padding: 2rem .65rem 2.7rem; background: linear-gradient(rgba(250,232,198,.62), rgba(250,232,198,.62)); border: 1px solid var(--ink); outline: 1px solid var(--hair); outline-offset: -6px; }
+  .price-sheet .corner { position: absolute; width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.2; }
+  .corner.c1 { top: 8px; left: 8px; } .corner.c2 { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner.c3 { bottom: 8px; left: 8px; transform: scaleY(-1); } .corner.c4 { bottom: 8px; right: 8px; transform: scale(-1); }
+  .price-sheet .early-band { grid-template-columns: auto minmax(0, 1fr); gap: 0 .55rem; margin: 0; padding: 0 0 1.4rem; border: 0; text-align: center; }
+  .price-sheet .early-main { display: contents; }
+  .price-sheet .early-main > p { grid-column: 1 / -1; margin: 0; }
+  .price-sheet .early-when { font-size: clamp(.76rem, 3.9vw, 1.1rem); white-space: nowrap; }
+  .price-sheet .early-off { grid-row: 2; font-size: clamp(.95rem, 4.5vw, 1.25rem); color: #8a1f30; }
+  .price-sheet .early-stamp { grid-row: 3; grid-column: 1; align-self: center; margin-left: .1rem; padding: .35rem .4rem; font-size: clamp(.8rem, 3.8vw, 1.05rem); letter-spacing: .04em; color: #8a1f30; border-color: #8a1f30; }
+  .price-sheet .early-prices { grid-row: 3; grid-column: 2; flex-wrap: nowrap; justify-content: space-evenly; gap: .3rem; margin: .65rem 0; }
+  .price-sheet .early-prices .ep { gap: .2rem; }
+  .price-sheet .early-prices .who { font-size: clamp(.72rem, 3.2vw, .95rem); }
+  .price-sheet .early-prices .yen { font-size: clamp(1.45rem, 7.4vw, 2.3rem); letter-spacing: -.03em; }
+  .price-sheet .early-was { font-size: .84rem; color: var(--ink); }
+  .price-sheet .early-rule { font-size: .8rem; }
+  .price-sheet .price-label, .price-sheet .price-label.m-only { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0; color: #fbeed3; font-size: clamp(1.02rem, 5vw, 1.35rem); letter-spacing: .06em; white-space: nowrap; }
+  .price-sheet .price-label::before, .price-sheet .price-label::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
+  .price-sheet .price-label > span { padding: .35rem 1.5rem .4rem; background: #3b2b20; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); }
+  .price-sheet .price-label.friend-label > span { background: #8a1f30; }
+  .price-sheet .price-label small { font-size: .72em; font-weight: 500; letter-spacing: 0; }
+  .price-sheet .price-board { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 1.5rem; padding: 1.1rem 0; border-top: 0; border-bottom: 1px solid var(--ink); }
+  .price-sheet .price-row { display: block; padding: 0; border: 0; text-align: center; }
+  .price-sheet .price-row + .price-row { border-top: 0; border-left: 1px solid var(--ink); }
+  .price-sheet .price-row .who { display: inline-block; padding: .1rem 1.3rem .15rem; font-size: 1.15rem; letter-spacing: .08em; background: #a9b9bb; border-radius: 9px 5px 11px 6px / 6px 12px 5px 10px; }
+  .price-sheet .price-row + .price-row .who { background: #dfabaa; }
+  .price-sheet .price-row .yen { margin-top: .45rem; text-align: center; font-size: clamp(2rem, 10.6vw, 3.6rem); letter-spacing: -.03em; white-space: nowrap; }
+  .price-sheet .price-row .note { display: none; }
+  .price-sheet .discount-wrap { margin-top: .9rem; overflow: visible; }
+  .price-sheet .discount-caption { text-align: center; font-size: .78rem; letter-spacing: .02em; }
+  .price-sheet .discount-table.friend-total { table-layout: fixed; border: 1px solid var(--ink); border-collapse: separate; border-spacing: 0; border-radius: 8px; font-size: clamp(.68rem, 3.35vw, .98rem); }
+  .price-sheet .friend-total th:nth-child(1) { width: 24%; } .price-sheet .friend-total th:nth-child(2) { width: 29%; }
+  .price-sheet .discount-table.friend-total th, .price-sheet .discount-table.friend-total td,
+  .price-sheet .discount-table.friend-total th:first-child, .price-sheet .discount-table.friend-total td:first-child { padding: .7rem .05rem; text-align: center; vertical-align: middle; letter-spacing: -.02em; border-color: rgba(42,36,31,.5); }
+  .price-sheet .discount-table.friend-total th { font-size: 1em; color: var(--ink); }
+  .price-sheet .discount-table.friend-total :is(th, td):nth-child(n+2) { border-left: 1px solid rgba(42,36,31,.5); }
+  .price-sheet .discount-table.friend-total td:first-child { font-family: var(--serif); font-weight: 700; }
+  .price-sheet .discount-table td .grp { display: block; font-size: .84em; }
+  .price-sheet .discount-table .hl { color: #8a1f30; }
+  .price-sheet .discount-table.friend-total .save-main, .price-sheet .discount-table.friend-total .hl .save-main { font-size: .96em; letter-spacing: -.05em; }
+  .price-sheet .discount-table.friend-total .tot { font-size: 1.2em; }
+  .price-sheet .discount-table.friend-total .sub { font-size: .8em; letter-spacing: -.05em; color: var(--ink); }
+}
+/* 下の固定バー：申し込み＋LINE登録（どこまで見ても押せる） */
+.cta-bar { flex-direction: row; justify-content: center; align-items: stretch; gap: .5rem; padding-inline: .8rem; }
+.cta-bar .btn { flex: 1 1 auto; width: auto; max-width: 360px; min-width: 0; }
+.cta-line { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 48px; padding: 0 .8rem; background: #06C755; color: #fff; font-weight: 700; font-size: .92rem; white-space: nowrap; }
+.cta-line:hover { background: #05b34c; }
+@media (max-width: 359px) { .cta-bar .btn.btn-beer { grid-template-columns: 40px 1fr 20px; padding-inline: .4rem; font-size: 1rem; } .cta-bar .btn-beer img { width: 40px; } .cta-line { padding: 0 .55rem; font-size: .84rem; } }
 </style>
 </head>
 
@@ -1441,15 +1494,15 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
     <h2>対象居酒屋マップ・店舗紹介</h2>
 
     <div class="secret">
-      <div class="secret-map" role="img" aria-label="ぼかした地図の上に「ないしょ」の判子">
+      <div class="secret-map" role="img" aria-label="ぼかした地図の上に「順次公開」の判子">
         <svg class="secret-grid" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="secret-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3a2f29" stroke-width="1.4"/></pattern></defs><path d="M-20,118 C90,96 170,150 290,132 S470,80 600,112 S740,150 820,124 L820,176 C730,200 660,150 590,160 S400,196 290,178 S100,142 -20,166 Z" fill="#6b5d52" opacity=".38"/><g fill="url(#secret-hatch)" opacity=".55"><path d="M30,20 L150,14 L156,92 L36,100 Z"/><path d="M196,16 L300,20 L296,104 L192,98 Z"/><path d="M470,10 L590,18 L586,86 L474,80 Z"/><path d="M640,24 L770,16 L774,96 L646,102 Z"/><path d="M20,200 L140,206 L134,290 L14,284 Z"/><path d="M186,212 L312,204 L318,286 L190,294 Z"/><path d="M356,196 L470,202 L466,292 L352,286 Z"/><path d="M512,206 L630,198 L636,288 L516,296 Z"/><path d="M676,196 L790,204 L786,292 L672,284 Z"/><path d="M40,330 L160,324 L166,430 L44,436 Z"/><path d="M206,326 L330,334 L324,432 L200,426 Z"/><path d="M376,332 L520,326 L526,430 L380,436 Z"/><path d="M566,328 L680,334 L674,432 L560,426 Z"/><path d="M716,326 L800,322 L800,430 L712,434 Z"/></g><g fill="none" stroke="#1c1512" stroke-linejoin="round" opacity=".7" stroke-width="2.2"><path d="M30,20 L150,14 L156,92 L36,100 Z"/><path d="M196,16 L300,20 L296,104 L192,98 Z"/><path d="M470,10 L590,18 L586,86 L474,80 Z"/><path d="M640,24 L770,16 L774,96 L646,102 Z"/><path d="M20,200 L140,206 L134,290 L14,284 Z"/><path d="M186,212 L312,204 L318,286 L190,294 Z"/><path d="M356,196 L470,202 L466,292 L352,286 Z"/><path d="M512,206 L630,198 L636,288 L516,296 Z"/><path d="M676,196 L790,204 L786,292 L672,284 Z"/><path d="M40,330 L160,324 L166,430 L44,436 Z"/><path d="M206,326 L330,334 L324,432 L200,426 Z"/><path d="M376,332 L520,326 L526,430 L380,436 Z"/><path d="M566,328 L680,334 L674,432 L560,426 Z"/><path d="M716,326 L800,322 L800,430 L712,434 Z"/></g><path d="M318,200 C330,150 336,110 330,-10 M340,300 C336,340 330,400 336,470" fill="none" stroke="#1c1512" stroke-width="3" opacity=".5" stroke-dasharray="10 7"/><g fill="#722f37" opacity=".85"><path d="M92,56 l11,11 l-11,11 l-11,-11 Z"/><path d="M248,60 l11,11 l-11,11 l-11,-11 Z"/><path d="M530,48 l11,11 l-11,11 l-11,-11 Z"/><path d="M706,60 l11,11 l-11,11 l-11,-11 Z"/><path d="M80,246 l11,11 l-11,11 l-11,-11 Z"/><path d="M250,250 l11,11 l-11,11 l-11,-11 Z"/><path d="M410,244 l11,11 l-11,11 l-11,-11 Z"/><path d="M572,248 l11,11 l-11,11 l-11,-11 Z"/><path d="M732,244 l11,11 l-11,11 l-11,-11 Z"/><path d="M104,380 l11,11 l-11,11 l-11,-11 Z"/><path d="M266,380 l11,11 l-11,11 l-11,-11 Z"/><path d="M450,382 l11,11 l-11,11 l-11,-11 Z"/><path d="M622,380 l11,11 l-11,11 l-11,-11 Z"/><path d="M756,378 l11,11 l-11,11 l-11,-11 Z"/></g></svg>
-        <div class="secret-stamp"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><filter id="ink-rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.25" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in"/></filter></defs><g filter="url(#ink-rough)" fill="none" stroke="#722f37"><circle cx="100" cy="100" r="92" stroke-width="5.5"/><circle cx="100" cy="100" r="82" stroke-width="1.8"/></g><g filter="url(#ink-rough)" fill="#722f37" font-family="'Noto Serif JP','Hiragino Mincho ProN',serif" font-weight="700" text-anchor="middle"><text x="100" y="92" font-size="50" letter-spacing="6">ない</text><text x="100" y="146" font-size="50" letter-spacing="6">しょ</text></g></svg></div>
+        <div class="secret-stamp"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><filter id="ink-rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.25" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in"/></filter></defs><g filter="url(#ink-rough)" fill="none" stroke="#722f37"><circle cx="100" cy="100" r="92" stroke-width="5.5"/><circle cx="100" cy="100" r="82" stroke-width="1.8"/></g><g filter="url(#ink-rough)" fill="#722f37" font-family="'Noto Serif JP','Hiragino Mincho ProN',serif" font-weight="700" text-anchor="middle"><text x="100" y="92" font-size="50" letter-spacing="6">順次</text><text x="100" y="146" font-size="50" letter-spacing="6">公開</text></g></svg></div>
       </div>
       <div class="secret-text">
-        <span class="secret-kicker" aria-hidden="true">SECRET</span>
-        <p class="secret-big">当日まで、<br />ないしょ。</p>
-        <p>秋田町の約20軒の居酒屋・バーを<strong class="kashikiri">貸切</strong>予定。どのお店に行けるかは当日のお楽しみ。</p>
-        <p>当日、受付でマップをお渡しします。</p>
+        <span class="secret-kicker" aria-hidden="true">COMING SOON</span>
+        <p class="secret-big">参加店舗、<br />少しずつ公開。</p>
+        <p>秋田町の約20軒の居酒屋・バーを<strong class="kashikiri">貸切</strong>予定。決まったお店から、このページで順番に紹介していきます。</p>
+        <p>全店のマップは、当日、受付でお渡しします。</p>
         <p class="secret-sub">1軒目は受付で指定します。エリアと各店舗の割り振りは、当日マップでご案内します。</p>
       </div>
     </div>
@@ -1535,6 +1588,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
     <h2>料金・超早割・友達割</h2>
     <p class="lead">参加費はドリンク飲み放題込み。2/12・2/13どちらか1日だけの参加もOK。超早割と友達割は併用できません。</p>
 
+    <div class="price-sheet"><svg class="corner c1 m-only" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 24V8C2 4 4 2 8 2h16M4 4c9 0 13 4 13 12C9 16 4 12 4 4zM4 4l10 9"/></svg><svg class="corner c2 m-only" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 24V8C2 4 4 2 8 2h16M4 4c9 0 13 4 13 12C9 16 4 12 4 4zM4 4l10 9"/></svg><svg class="corner c3 m-only" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 24V8C2 4 4 2 8 2h16M4 4c9 0 13 4 13 12C9 16 4 12 4 4zM4 4l10 9"/></svg><svg class="corner c4 m-only" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 24V8C2 4 4 2 8 2h16M4 4c9 0 13 4 13 12C9 16 4 12 4 4zM4 4l10 9"/></svg>
     <div class="early-band">
       <span class="stamp early-stamp">超早割</span>
       <div class="early-main">
@@ -1549,7 +1603,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
       </div>
     </div>
 
-    <p class="price-label">通常料金</p>
+    <p class="price-label"><span>通常料金<small class="m-only">（1回の参加につき）</small></span></p>
 
     <div class="price-board">
       <div class="price-row">
@@ -1564,12 +1618,13 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
       </div>
     </div>
 
+    <p class="price-label friend-label m-only"><span>友達割<small>（グループ割）</small></span></p>
     <div class="discount-wrap">
       <p class="discount-caption">グループ合計（全員が同じ性別の場合）</p>
       <table class="discount-table friend-total">
         <thead>
           <tr>
-            <th>友達割</th>
+            <th><span class="pc-only">友達割</span><span class="m-only">参加人数</span></th>
             <th>割引<br /><span class="th-sub">グループ合計</span></th>
             <th>男性<br /><span class="th-sub">だけの場合</span></th>
             <th>女性<br /><span class="th-sub">だけの場合</span></th>
@@ -1583,9 +1638,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
         </tbody>
       </table>
     </div>
-    <p class="price-foot friend-cap">※ 友達割はご本人を含め4人までのグループが対象です。</p>
-    <p class="price-foot friend-cap">※ 男女混合のグループは、お一人ずつの料金の合計になります。</p>
-    <p class="price-foot">※ 超早割は2027年1月15日(金)お申し込み分まで。友達割との併用はできません。<br />※ 参加費は事前決済のみ（当日のお支払いはできません）。<br />※ 料理代は各店に直接お支払いください。<br />※ キャンセルは、開催1週間前まで返金します。<br />※ 恋の通知表（任意）：男性3,500円・女性2,000円</p>
+    </div>
   </div>
 </section>
 
@@ -1860,7 +1913,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 <!-- Sticky CTA -->
 <div class="cta-bar">
   <a class="btn btn-primary btn-beer" href="#apply"><img src="assets/gif-beer.gif" alt="" width="418" height="418" decoding="async" /><span>申し込み</span></a>
-
+  <a class="cta-line" href="https://lin.ee/uvFWKbn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg><span>LINE登録</span></a>
 </div>
 
 <script>
