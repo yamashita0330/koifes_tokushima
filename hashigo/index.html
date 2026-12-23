@@ -243,7 +243,7 @@
       "name": "参加費はいつ支払いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "参加費は事前決済のみです。当日のお支払いはできません。料理代は、各店に直接お支払いください。"
+        "text": "参加費は事前決済のみです（クレジットカード、または銀行振込。銀行振込はお申し込みから1週間以内）。当日のお支払いはできません。料理代は、各店に直接お支払いください。"
       }
     },
     {
@@ -1761,7 +1761,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
       </details>
       <details class="faq-item">
         <summary>参加費はいつ支払いますか？</summary>
-        <p>参加費は事前決済のみです。当日のお支払いはできません。料理代は、各店に直接お支払いください。</p>
+        <p>参加費は事前決済のみです（クレジットカード、または銀行振込。銀行振込はお申し込みから1週間以内）。当日のお支払いはできません。料理代は、各店に直接お支払いください。</p>
       </details>
       <details class="faq-item">
         <summary>超早割・友達割は併用できますか？</summary>
@@ -1925,7 +1925,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
         <legend>お支払い方法<span class="req">*</span></legend>
         <div class="report-radios">
           <label><input type="radio" name="payMethod" value="card" checked /><span>クレジットカード</span></label>
-          <label><input type="radio" name="payMethod" value="bank" /><span>銀行振込</span></label>
+          <label><input type="radio" name="payMethod" value="bank" /><span>銀行振込（申込から1週間以内）</span></label>
         </div>
       </fieldset>
       <p class="people-price" id="grandTotal" aria-live="polite" hidden></p>
@@ -2018,7 +2018,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
 
   // 申込フォーム：Apps Script に送信（金額は必ずサーバー側で計算し直す）
   (function () {
-    const ENDPOINT = ""; // ← Apps Script のウェブアプリURL
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbwEWC3c_incQz7YdFhlX0aYGOh6sCeofG4ySDrXuIF5q6VdFQwAsUt2MgNmM9GynL2f/exec"; // ← Apps Script のウェブアプリURL
     const form = document.getElementById("applyForm");
     const msg = document.getElementById("formMsg");
     const btn = document.getElementById("applyBtn");
@@ -2058,7 +2058,7 @@ html { scroll-padding-top: calc(var(--tabs-h) - 2px); }
         const res = await (await fetch(ENDPOINT, { method: "POST", body })).json();
         if (res.status !== "ok") throw new Error(res.message || "error");
         if (res.alreadyPaid) { say("お支払いまで完了しています。当日お待ちしています！"); return; }
-        if (res.payMethod === "bank") { say("お申し込みを受け付けました。" + body.get("email") + " に確認メールを送ります（届かない場合は迷惑メールもご確認ください）。\nお振込み金額は " + res.total.toLocaleString("ja-JP") + "円です。\n" + res.bank); return; }
+        if (res.payMethod === "bank") { say("お申し込みを受け付けました。" + body.get("email") + " に確認メールを送ります（届かない場合は迷惑メールもご確認ください）。\nお振込み金額は " + res.total.toLocaleString("ja-JP") + "円です。\n" + res.bank + (res.due ? "\nお振込み期限：" + res.due + "まで" : "")); return; }
         if (!res.checkoutUrl) { say("お申し込みは受け付けましたが、決済ページを開けませんでした。" + CONTACT); return; }
         say("お申し込みを受け付けました。" + body.get("email") + " に確認メールを送ります。\n決済ページへ移動します（" + res.total.toLocaleString("ja-JP") + "円）。お支払い完了で参加が確定します。");
         setTimeout(() => { location.href = res.checkoutUrl; }, 1500);
