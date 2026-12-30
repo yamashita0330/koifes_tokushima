@@ -1958,6 +1958,20 @@
   let currentQ = 0;
   let scores = { anxiety:[], avoidance:[], neuroticism:[], agreeableness:[], motivation:{sun:0,moon:0,storm:0}, trauma:0, gottman:'', breadcrumb:0, q12choice:null };
 
+  // 診断の人数を数える（2026-12-30）：進んだ所と結果の名前だけ。1端末1日1回・個人情報なし。サロンカルテのMTGに出る
+  function diagPing(d, e, x) {
+    try {
+      const k = 'kf_diag_' + d + '_' + e + '_' + new Date().toLocaleDateString('sv-SE');
+      if (!navigator.sendBeacon || localStorage.getItem(k)) return;
+      localStorage.setItem(k, '1');
+      navigator.sendBeacon('https://koifes-visit-notify.netlify.app/api/pv', JSON.stringify({ p: '/shindan/', d: d, e: e, x: x || '' }));
+    } catch (err) {}
+  }
+  function diagStep(d, i, n) {   // 0問目＝始めた、あとは4分の1ごと
+    if (i === 0) diagPing(d, 'start');
+    else [1, 2, 3].forEach(k => { if (i === Math.round(n * k / 4)) diagPing(d, 'q' + k); });
+  }
+
   function startDiagnosis() {
     currentQ = 0;
     scores = { anxiety:[], avoidance:[], neuroticism:[], agreeableness:[], motivation:{sun:0,moon:0,storm:0}, trauma:0, gottman:'', breadcrumb:0, q12choice:null };
@@ -1968,6 +1982,7 @@
   }
 
   function showDiagQuestion() {
+    diagStep('type', currentQ, diagQuestions.length);
     const q = diagQuestions[currentQ];
     const pct = (currentQ / diagQuestions.length) * 100;
     document.getElementById('diag-progress-fill').style.width = pct + '%';
@@ -2040,6 +2055,7 @@
     let motivation = winners.length === 1 ? winners[0] : (scores.q12choice || winners[0]);
     const typeNum = TYPE_MAP[attachment][motivation];
     const data = TYPE_DATA[typeNum];
+    diagPing('type', 'done', data.name);
     const imgEl = document.getElementById('diag-res-img');
     imgEl.src = data.img;
     imgEl.alt = data.name;
@@ -2265,6 +2281,7 @@
   }
 
   function showWhySingleQuestion() {
+    diagStep('single', wsCurrentQ, currentWsQuestions.length);
     document.getElementById('ws-progress').innerText = `Q ${wsCurrentQ + 1} / ${currentWsQuestions.length}`;
     document.getElementById('ws-q-text').innerText = currentWsQuestions[wsCurrentQ];
   }
@@ -2280,6 +2297,7 @@
     document.getElementById('ws-result').style.display = 'block';
     const results = wsGender === 'male' ? wsResultsMale : wsResultsFemale;
     const result = results.find(r => wsTotalScore >= r.min);
+    diagPing('single', 'done', (wsGender === 'male' ? '男性：' : '女性：') + result.title);
     document.getElementById('ws-res-score').innerText = wsTotalScore;
     document.getElementById('ws-res-title').innerText = result.title;
     document.getElementById('ws-res-current').innerText = result.current;
@@ -2347,6 +2365,7 @@
   }
 
   function showStyleQuestion() {
+    diagStep('theme', styleCurrentQ, styleQuestions.length);
     document.getElementById('style-progress').innerText = `Q ${styleCurrentQ + 1} / ${styleQuestions.length}`;
     document.getElementById('style-q-text').innerText = styleQuestions[styleCurrentQ].q;
     document.getElementById('style-btn-a').innerText = styleQuestions[styleCurrentQ].a;
@@ -2369,6 +2388,7 @@
       if(styleScores[key] > styleScores[bestKey]) bestKey = key;
     });
     const theme = STYLE_THEMES[bestKey];
+    diagPing('theme', 'done', theme.title);
     document.getElementById('style-res-logo').src = theme.logo;
     document.getElementById('style-res-logo').alt = theme.title;
     document.getElementById('style-res-title').innerText = theme.title;
